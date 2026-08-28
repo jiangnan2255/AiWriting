@@ -1,0 +1,83 @@
+# 文章写作助手 API 生产环境配置
+
+# 应用配置
+app:
+  name: "文章写作助手 API"
+  version: "1.0.0"
+  description: "AI-powered article writing assistant"
+
+# API 配置
+api:
+  host: "0.0.0.0"
+  port: 8000
+  debug: false
+  cors_origins:
+    - "https://your-domain.com"
+    - "https://www.your-domain.com"
+
+# 向量存储配置
+vector_store:
+  # 本机启动使用 localhost；Docker Compose 会通过 QDRANT_URL 覆盖为 qdrant。
+  url: "http://localhost:6333"
+  collection_name: "article_assistant"
+  vector_size: 1024
+  distance: "COSINE"
+
+# 嵌入模型配置
+embeddings:
+  model_name: "BAAI/bge-m3"
+  use_fp16: false
+  device: "cpu"
+  batch_size: 32
+  max_length: 512
+
+# LLM 配置
+llm:
+  model: "deepseek-chat"
+  temperature: 0.7
+  max_tokens: 2000
+  api_key: ""  # 从环境变量读取
+
+# 工作流配置
+workflow:
+  max_refinement_iterations: 3
+  max_outline_sections: 5
+
+# 数据源配置
+data_sources:
+  # 本地文件数据源
+  local_files:
+    enabled: true
+    directory: "./data/local_docs"
+    supported_extensions:
+      - ".md"
+      - ".txt"
+      - ".pdf"
+      - ".docx"
+    recursive: true
+    exclude_dirs:
+      - "__pycache__"
+      - ".git"
+      - "node_modules"
+      - "venv"
+
+  # 有道云笔记数据源
+  youdao:
+    enabled: false
+    export_path: "./data/youdao_notes"
+    token: ""  # 从环境变量读取
+
+# 日志配置
+logging:
+  level: "INFO"
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  file: "logs/api.log"
+  max_bytes: 10485760  # 10MB
+  backup_count: 5
+
+# 性能配置
+performance:
+  max_concurrent_requests: 10
+  request_timeout: 300
+  cache_enabled: true
+  cache_ttl: 3600

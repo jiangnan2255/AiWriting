@@ -1,0 +1,40 @@
+# 文章写作助手 API 服务依赖
+# 用于 FastAPI API 服务部署
+
+# FastAPI 相关依赖
+fastapi==0.109.0
+uvicorn[standard]==0.27.0
+pydantic==2.5.3
+python-multipart==0.0.6
+
+# 配置和日志
+python-dotenv==1.0.0
+pyyaml==6.0.1
+
+# 系统监控
+psutil==5.9.8
+
+# 项目核心依赖
+FlagEmbedding==1.2.5
+langchain==0.1.0
+langchain-core==0.1.0
+langchain-community==0.0.10
+langgraph>=0.0.20
+qdrant-client==1.7.0
+torch>=2.0.0
+numpy>=1.24.0
+openai>=1.0.0
+
+# 文档处理
+pypdf>=4.0.0
+docx2txt>=0.8
+python-docx>=1.1.0
+openpyxl>=3.1.0
+unstructured[all-in-one]>=0.10.0
+python-pptx>=0.6.21
+
+# 异步支持
+aiohttp>=3.9.1
+
+# 有道云笔记（可选）
+#youdao-note-cli>=0.1.0
